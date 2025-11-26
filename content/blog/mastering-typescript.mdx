@@ -1,0 +1,50 @@
+---
+title: "Mastering TypeScript for React Development"
+description: "Essential TypeScript patterns and best practices for React developers"
+date: "2024-01-20"
+author: "Devlink Team"
+tags: ["typescript", "react", "javascript"]
+---
+
+# Mastering TypeScript for React Development
+
+TypeScript has become essential for building scalable React applications. Here are the patterns you need to know.
+
+## Type-Safe Props
+
+Always define your component props with interfaces:
+
+```typescript
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  variant?: 'primary' | 'secondary';
+}
+
+export function Button({ label, onClick, variant = 'primary' }: ButtonProps) {
+  return <button onClick={onClick}>{label}</button>;
+}
+```
+
+## Generic Components
+
+Create reusable components with generics:
+
+```typescript
+interface ListProps<T> {
+  items: T[];
+  renderItem: (item: T) => React.ReactNode;
+}
+
+function List<T>({ items, renderItem }: ListProps<T>) {
+  return <ul>{items.map(renderItem)}</ul>;
+}
+```
+
+## Best Practices
+
+1. Use `interface` over `type` for object shapes
+2. Leverage utility types like `Partial`, `Pick`, `Omit`
+3. Enable strict mode in tsconfig.json
+
+Happy typing!

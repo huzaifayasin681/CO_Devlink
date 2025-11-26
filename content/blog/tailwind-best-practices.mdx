@@ -1,0 +1,46 @@
+---
+title: "Tailwind CSS Best Practices"
+description: "Write maintainable and scalable styles with Tailwind CSS"
+date: "2024-01-25"
+author: "Devlink Team"
+tags: ["tailwind", "css", "design"]
+---
+
+# Tailwind CSS Best Practices
+
+Tailwind CSS revolutionizes how we write styles. Here's how to use it effectively.
+
+## Component Extraction
+
+Extract repeated patterns into components:
+
+```tsx
+// components/Card.tsx
+export function Card({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="bg-slate-800/50 backdrop-blur-xl border border-emerald-500/20 rounded-2xl p-6">
+      {children}
+    </div>
+  );
+}
+```
+
+## Custom Utilities
+
+Extend Tailwind with custom utilities in your CSS:
+
+```css
+@layer components {
+  .glass-card {
+    @apply bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur-xl;
+  }
+}
+```
+
+## Tips
+
+- Use `@apply` sparingly
+- Leverage design tokens
+- Keep utility classes organized
+
+Build beautiful UIs faster!

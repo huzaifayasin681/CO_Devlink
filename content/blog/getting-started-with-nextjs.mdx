@@ -1,0 +1,47 @@
+---
+title: "Getting Started with Next.js 14"
+description: "Learn how to build modern web applications with Next.js 14 and the App Router"
+date: "2024-01-15"
+author: "Devlink Team"
+tags: ["nextjs", "react", "web-development"]
+---
+
+# Getting Started with Next.js 14
+
+Next.js 14 brings incredible performance improvements and developer experience enhancements. Let's explore the key features.
+
+## App Router
+
+The new App Router is built on React Server Components, providing better performance and user experience.
+
+```typescript
+// app/page.tsx
+export default function Home() {
+  return (
+    <main>
+      <h1>Welcome to Next.js 14</h1>
+    </main>
+  );
+}
+```
+
+## Server Actions
+
+Server Actions allow you to run server-side code directly from your components:
+
+```typescript
+'use server'
+
+export async function createPost(formData: FormData) {
+  const title = formData.get('title');
+  // Save to database
+}
+```
+
+## Key Benefits
+
+- **Faster builds** - Turbopack integration
+- **Better SEO** - Server-side rendering by default
+- **Improved DX** - Better error messages and debugging
+
+Start building amazing applications today!
